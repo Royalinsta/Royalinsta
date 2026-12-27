@@ -1,0 +1,698 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>DigitalStore — متجر خدمات السوشيال ميديا والاشتراكات</title>
+  <style>
+    :root {
+      --bg: #0b1020;
+      --surface: #121a33;
+      --surface-2: #182242;
+      --border: rgba(148, 163, 184, 0.18);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --primary: #e1306c;
+      --primary-2: #833ab4;
+      --accent: #38bdf8;
+      --ok: #22c55e;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      background:
+        radial-gradient(circle at 12% 8%, rgba(225, 48, 108, 0.18), transparent 38%),
+        radial-gradient(circle at 88% 15%, rgba(56, 189, 248, 0.15), transparent 40%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { max-width: 1140px; margin: 0 auto; padding: 0 18px; }
+    header {
+      position: sticky; top: 0; z-index: 20;
+      backdrop-filter: blur(12px);
+      background: rgba(11, 16, 32, 0.88);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav { display: flex; align-items: center; justify-content: space-between; height: 68px; gap: 12px; flex-wrap: wrap; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 19px; }
+    .logo-badge {
+      width: 36px; height: 36px; border-radius: 11px;
+      background: linear-gradient(135deg, #f58529, #dd2a7b, #8134af);
+      display: grid; place-items: center;
+      box-shadow: 0 8px 22px rgba(221, 42, 123, 0.35);
+      font-size: 18px;
+    }
+    .nav-right { display: flex; align-items: center; gap: 14px; }
+    .nav-links { display: flex; gap: 16px; font-size: 14px; color: var(--muted); }
+    .nav-links a:hover { color: var(--text); }
+    .lang-switch {
+      display: flex; gap: 4px; background: var(--surface); border: 1px solid var(--border);
+      padding: 4px; border-radius: 10px;
+    }
+    .lang-btn {
+      background: transparent; border: none; color: var(--muted);
+      padding: 5px 9px; border-radius: 7px; font-size: 12px; font-weight: 700; cursor: pointer;
+    }
+    .lang-btn.active { background: var(--primary); color: #fff; }
+    .hero { padding: 48px 0 28px; text-align: center; }
+    .pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 6px 14px; border-radius: 999px;
+      background: rgba(225, 48, 108, 0.14);
+      border: 1px solid rgba(225, 48, 108, 0.35);
+      color: #fbcfe8; font-size: 13px; font-weight: 600;
+    }
+    h1 {
+      margin: 16px auto 12px; max-width: 820px;
+      font-size: clamp(27px, 4.5vw, 46px); line-height: 1.2; font-weight: 900;
+    }
+    .grad {
+      background: linear-gradient(90deg, #fb7185, #c084fc, #38bdf8);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .hero p { margin: 0 auto 24px; max-width: 660px; color: var(--muted); font-size: 16px; }
+    .hero-actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 12px 22px; border-radius: 12px; font-weight: 700; font-size: 15px;
+      border: none; cursor: pointer; transition: transform .15s ease;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), var(--primary-2));
+      color: #fff; box-shadow: 0 12px 28px rgba(225, 48, 108, 0.3);
+    }
+    .btn-ghost { background: var(--surface); border: 1px solid var(--border); color: var(--text); }
+    .trust {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px; margin: 22px 0 38px;
+    }
+    .trust-item {
+      background: rgba(18, 26, 51, 0.8); border: 1px solid var(--border);
+      border-radius: 14px; padding: 14px 16px; display: flex; align-items: center; gap: 12px;
+    }
+    .trust-item b { display: block; font-size: 14px; }
+    .trust-item span { font-size: 12.5px; color: var(--muted); }
+    .sec-head { display: flex; justify-content: space-between; align-items: end; flex-wrap: wrap; gap: 12px; margin-bottom: 18px; }
+    .sec-head h2 { margin: 0; font-size: 26px; }
+    .sec-head p { margin: 4px 0 0; color: var(--muted); font-size: 14px; }
+    .filters { display: flex; gap: 8px; flex-wrap: wrap; }
+    .chip {
+      padding: 8px 14px; border-radius: 999px; border: 1px solid var(--border);
+      background: var(--surface); color: var(--muted); font-weight: 700; font-size: 13px; cursor: pointer;
+    }
+    .chip.active { background: var(--text); color: var(--bg); border-color: var(--text); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; }
+    .card {
+      background: linear-gradient(180deg, var(--surface-2), var(--surface));
+      border: 1px solid var(--border); border-radius: 20px; overflow: hidden;
+      display: flex; flex-direction: column;
+    }
+    .card-banner {
+      height: 140px; padding: 16px; position: relative;
+      display: flex; align-items: flex-end; justify-content: space-between;
+      overflow: hidden;
+    }
+    .card-banner-bg {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      display: flex; align-items: center; justify-content: center;
+      pointer-events: none;
+    }
+    .card-banner-bg svg { width: 112px; height: 112px; opacity: 0.24; transform: rotate(-10deg) translateY(-4px); }
+    .card-banner::after {
+      content: ""; position: absolute; inset: 0;
+      background: linear-gradient(180deg, rgba(11,16,32,0.08) 0%, rgba(11,16,32,0.62) 100%);
+      pointer-events: none;
+    }
+    .banner-content { position: relative; z-index: 2; width: 100%; display: flex; align-items: center; justify-content: space-between; }
+    .brand-icon-wrap {
+      width: 44px; height: 44px; border-radius: 13px;
+      background: rgba(11, 16, 32, 0.55); border: 1px solid rgba(255,255,255,0.22);
+      display: grid; place-items: center; backdrop-filter: blur(6px);
+    }
+    .brand-icon-wrap svg { width: 24px; height: 24px; }
+    .banner-ig { background: linear-gradient(135deg, #f58529, #dd2a7b, #8134af); }
+    .banner-tiktok { background: linear-gradient(135deg, #00f2ea, #111827 52%, #ff0050); }
+    .banner-fb { background: linear-gradient(135deg, #1877f2, #0d47a1); }
+    .banner-yt { background: linear-gradient(135deg, #ff0000, #7f1d1d); }
+    .banner-netflix { background: linear-gradient(135deg, #e50914, #141414); }
+    .banner-shahid { background: linear-gradient(135deg, #00c853, #064e3b); }
+    .banner-spotify { background: linear-gradient(135deg, #1db954, #121212); }
+    .banner-canva { background: linear-gradient(135deg, #00c4cc, #7d2ae8); }
+    .tag {
+      background: rgba(11, 16, 32, 0.65); border: 1px solid rgba(255,255,255,0.25);
+      padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 700;
+    }
+    .card-body { padding: 18px; flex: 1; display: flex; flex-direction: column; }
+    .card-title { margin: 0 0 6px; font-size: 19px; font-weight: 800; }
+    .card-desc { margin: 0 0 14px; color: var(--muted); font-size: 13.5px; }
+    .pkg-list { display: grid; gap: 8px; margin-bottom: 16px; }
+    .pkg-row {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 10px 12px; border-radius: 12px;
+      background: rgba(11, 16, 32, 0.55); border: 1px solid var(--border);
+      font-size: 14px; cursor: pointer;
+    }
+    .pkg-row.selected { border-color: #fb7185; background: rgba(225, 48, 108, 0.14); }
+    .pkg-row strong { color: #fff; }
+    .meta-note { font-size: 12px; color: var(--muted); margin-bottom: 14px; }
+    .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; margin: 46px 0; }
+    .step { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 18px; }
+    .step-num {
+      width: 30px; height: 30px; border-radius: 9px;
+      background: rgba(56, 189, 248, 0.16); color: var(--accent);
+      display: grid; place-items: center; font-weight: 800; margin-bottom: 10px;
+    }
+    .backdrop {
+      position: fixed; inset: 0; background: rgba(2, 6, 23, 0.78);
+      backdrop-filter: blur(6px); display: none; align-items: center; justify-content: center;
+      padding: 16px; z-index: 50;
+    }
+    .backdrop.open { display: flex; }
+    .modal {
+      width: 100%; max-width: 540px; max-height: 92vh; overflow: auto;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 22px; padding: 24px;
+    }
+    .modal-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+    .close-btn {
+      width: 36px; height: 36px; border-radius: 10px; border: 1px solid var(--border);
+      background: var(--surface-2); color: var(--text); font-size: 18px; cursor: pointer;
+    }
+    label { display: block; margin-top: 12px; font-size: 13.5px; font-weight: 700; }
+    input, select {
+      width: 100%; padding: 12px; margin-top: 6px; border-radius: 12px;
+      border: 1px solid var(--border); background: var(--bg); color: var(--text); font-size: 14.5px;
+    }
+    .summary {
+      background: rgba(11, 16, 32, 0.65); border: 1px solid var(--border);
+      border-radius: 14px; padding: 12px 14px; margin-top: 14px;
+      display: flex; justify-content: space-between; align-items: center; font-size: 14px;
+    }
+    .rib-box {
+      background: var(--bg); border: 1px dashed rgba(148, 163, 184, 0.45);
+      padding: 12px; border-radius: 12px; font-family: monospace; direction: ltr;
+      text-align: center; margin-top: 10px; user-select: all; font-size: 15px;
+    }
+    .wa-btn {
+      display: block; text-align: center; background: var(--ok); color: #052e16;
+      padding: 12px; border-radius: 12px; font-weight: 800; margin-top: 12px;
+    }
+    footer {
+      border-top: 1px solid var(--border); margin-top: 54px; padding: 26px 0;
+      color: var(--muted); font-size: 13px; text-align: center;
+    }
+    @media (max-width: 720px) { .nav-links { display: none; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#">
+        <span class="logo-badge">⚡</span>
+        <span>DigitalStore</span>
+      </a>
+      <div class="nav-right">
+        <nav class="nav-links">
+          <a href="#services" data-i18n="navServices">الخدمات والاشتراكات</a>
+          <a href="#how" data-i18n="navHow">كيفاش كيخدم</a>
+          <a id="navWa" href="#" target="_blank" rel="noopener" data-i18n="navSupport">الدعم</a>
+        </nav>
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button class="lang-btn active" data-lang="ar" onclick="setLang('ar')">AR</button>
+          <button class="lang-btn" data-lang="es" onclick="setLang('es')">ES</button>
+          <button class="lang-btn" data-lang="en" onclick="setLang('en')">EN</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <span class="pill" data-i18n="heroPill">🔥 الأكثر طلباً في السوق • سوشيال ميديا واشتراكات</span>
+      <h1><span data-i18n="heroTitle1">كل خدمات</span> <span class="grad" data-i18n="heroTitle2">السوشيال ميديا والاشتراكات الرقمية</span> <span data-i18n="heroTitle3">في متجر واحد</span></h1>
+      <p data-i18n="heroDesc">إنستغرام، تيك توك، فيسبوك، يوتيوب، بالإضافة إلى اشتراكات نتفليكس، شاهد VIP، سبوتيفاي وكانفا برو. ادفع بالتحويل البنكي (RIB) مع تأكيد فوري عبر الواتساب.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#services" data-i18n="heroBtn1">تصفح جميع العروض</a>
+        <button class="btn btn-ghost" onclick="openCheckout('netflix', 0)" data-i18n="heroBtn2">اطلب اشتراك الآن</button>
+      </div>
+    </section>
+
+    <section class="trust">
+      <div class="trust-item"><span>🛡️</span><div><b data-i18n="t1b">ضمان كامل المدة</b><span data-i18n="t1s">للاشتراكات + تعويض للباقات المحددة</span></div></div>
+      <div class="trust-item"><span>🏦</span><div><b data-i18n="t2b">تحويل بنكي (RIB)</b><span data-i18n="t2s">بلا بطاقة دولية ولا تعقيد</span></div></div>
+      <div class="trust-item"><span>⚡</span><div><b data-i18n="t3b">تسليم سريع</b><span data-i18n="t3s">مباشرة بعد تأكيد وصل الدفع</span></div></div>
+      <div class="trust-item"><span>💬</span><div><b data-i18n="t4b">دعم واتساب مباشر</b><span data-i18n="t4s">متابعة يومية مع الكليان</span></div></div>
+    </section>
+
+    <section id="services">
+      <div class="sec-head">
+        <div>
+          <h2 data-i18n="secTitle">العروض المتوفرة</h2>
+          <p data-i18n="secDesc">استعمل الفلاتر باش تلقى خدمات السوشيال ميديا أو الاشتراكات بسرعة.</p>
+        </div>
+        <div class="filters">
+          <button class="chip active" data-filter="all" data-i18n="fAll">الكل</button>
+          <button class="chip" data-filter="social" data-i18n="fSocial">السوشيال ميديا</button>
+          <button class="chip" data-filter="streaming" data-i18n="fStream">نتفليكس وشاهد</button>
+          <button class="chip" data-filter="apps" data-i18n="fApps">تطبيقات واشتراكات</button>
+        </div>
+      </div>
+
+      <div class="grid" id="servicesGrid"></div>
+    </section>
+
+    <section id="how">
+      <div class="sec-head" style="margin-top: 48px;">
+        <div>
+          <h2 data-i18n="howTitle">كيفاش كيدوز الطلب؟</h2>
+          <p data-i18n="howDesc">3 خطوات بسيطة وسريعة.</p>
+        </div>
+      </div>
+      <div class="steps">
+        <div class="step"><div class="step-num">1</div><b data-i18n="s1b">اختار الخدمة والباقة</b><p style="color:var(--muted);font-size:13.5px;margin:6px 0 0;" data-i18n="s1s">سوشيال ميديا (رابط الحساب) أو اشتراك (إيميل/واتساب التسليم).</p></div>
+        <div class="step"><div class="step-num">2</div><b data-i18n="s2b">دير التحويل البنكي</b><p style="color:var(--muted);font-size:13.5px;margin:6px 0 0;" data-i18n="s2s">كيطلع ليك رقم الطلب والـ RIB الخاص بالمتجر.</p></div>
+        <div class="step"><div class="step-num">3</div><b data-i18n="s3b">صيفط الوصل وتوصل</b><p style="color:var(--muted);font-size:13.5px;margin:6px 0 0;" data-i18n="s3s">صيفط صورة التحويل فالواتساب وكيبدأ التفعيل فوراً.</p></div>
+      </div>
+    </section>
+  </main>
+
+  <div class="backdrop" id="checkoutModal" aria-hidden="true">
+    <div class="modal">
+      <div class="modal-top">
+        <h3 style="margin:0;font-size:20px;" data-i18n="mTitle">إتمام الطلب</h3>
+        <button class="close-btn" onclick="closeCheckout()" aria-label="Close">×</button>
+      </div>
+
+      <form id="orderForm">
+        <label data-i18n="mService">الخدمة / المنصة</label>
+        <select id="serviceSelect" onchange="syncPackages()"></select>
+
+        <label data-i18n="mPkg">الباقة المختارة</label>
+        <select id="pkgSelect" onchange="updateSummary()"></select>
+
+        <label id="linkLabel">رابط الحساب أو المنشور</label>
+        <input id="linkInput" type="text" placeholder="https://..." required />
+
+        <label data-i18n="mPayer">الاسم في التحويل البنكي (اختياري)</label>
+        <input id="payerInput" type="text" data-i18n-ph="mPayerPh" placeholder="الاسم الكامل" />
+
+        <div class="summary">
+          <div data-i18n="mTotal">المجموع المستحق:</div>
+          <div style="font-size:18px;font-weight:900;color:#fb7185;" id="totalPrice">0 DH</div>
+        </div>
+
+        <button class="btn btn-primary" style="width:100%;margin-top:14px;" type="submit" data-i18n="mSubmit">إنشاء الطلب وإظهار RIB</button>
+      </form>
+
+      <div id="paymentResult" style="display:none;margin-top:16px;padding-top:16px;border-top:1px solid var(--border);">
+        <h4 style="margin:0 0 8px;font-size:16px;color:#86efac;" data-i18n="mDone">✓ تم تسجيل الطلب — أرسل التحويل البنكي</h4>
+        <div style="font-size:14px;"><span data-i18n="mOrderNo">رقم الطلب:</span> <b id="resId"></b></div>
+        <div style="font-size:14px;"><span data-i18n="mOffer">العرض:</span> <b id="resPkg"></b></div>
+        <div style="font-size:14px;"><span data-i18n="mAmount">المبلغ:</span> <b id="resPrice"></b> DH</div>
+        <div class="rib-box" id="ribDisplay"></div>
+        <a class="wa-btn" id="waConfirmBtn" target="_blank" rel="noopener" data-i18n="mWaBtn">إرسال إثبات الدفع عبر الواتساب</a>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="container" data-i18n="footerTxt">
+      DigitalStore © 2026 — خدمات السوشيال ميديا تتطلب أن يكون الحساب Public قبل إرسال الطلب.
+    </div>
+  </footer>
+
+  <script>
+    const RIB = "007 XXX 0000000000000000 00";
+    const WHATSAPP = "212600000000";
+
+    const ICONS = {
+      ig_followers: `<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.2" fill="#fff" stroke="none"/></svg>`,
+      tiktok: `<svg viewBox="0 0 24 24" fill="#fff"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>`,
+      facebook: `<svg viewBox="0 0 24 24" fill="#fff"><path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z"/></svg>`,
+      youtube: `<svg viewBox="0 0 24 24" fill="#fff"><path d="M23.5 6.19a3.02 3.02 0 0 0-2.12-2.14C19.5 3.55 12 3.55 12 3.55s-7.5 0-9.38.5A3.02 3.02 0 0 0 .5 6.19C0 8.07 0 12 0 12s0 3.93.5 5.81a3.02 3.02 0 0 0 2.12 2.14c1.88.5 9.38.5 9.38.5s7.5 0 9.38-.5a3.02 3.02 0 0 0 2.12-2.14C24 15.93 24 12 24 12s0-3.93-.5-5.81zM9.75 15.02V8.98L15.5 12l-5.75 3.02z"/></svg>`,
+      netflix: `<svg viewBox="0 0 24 24" fill="#fff"><path d="M5 2h4l6 14.5V2h4v20h-4L9 7.5V22H5V2z"/></svg>`,
+      shahid: `<svg viewBox="0 0 24 24" fill="#fff"><circle cx="12" cy="12" r="9" fill="none" stroke="#fff" stroke-width="2"/><polygon points="10,8 17,12 10,16"/></svg>`,
+      spotify: `<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9.5"/><path d="M7.5 9.5c3.2-.9 6.7-.6 9.3.8"/><path d="M8.3 12.6c2.6-.7 5.4-.4 7.5.7"/><path d="M9.1 15.5c1.9-.5 4-.3 5.5.5"/></svg>`,
+      canva: `<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="M15.2 9.2a4.3 4.3 0 1 0 0 5.6"/></svg>`
+    };
+
+    const UI = {
+      ar: {
+        dir: "rtl",
+        navServices: "الخدمات والاشتراكات", navHow: "كيفاش كيخدم", navSupport: "الدعم",
+        heroPill: "🔥 الأكثر طلباً في السوق • سوشيال ميديا واشتراكات",
+        heroTitle1: "كل خدمات", heroTitle2: "السوشيال ميديا والاشتراكات الرقمية", heroTitle3: "في متجر واحد",
+        heroDesc: "إنستغرام، تيك توك، فيسبوك، يوتيوب، بالإضافة إلى اشتراكات نتفليكس، شاهد VIP، سبوتيفاي وكانفا برو. ادفع بالتحويل البنكي (RIB) مع تأكيد فوري عبر الواتساب.",
+        heroBtn1: "تصفح جميع العروض", heroBtn2: "اطلب اشتراك الآن",
+        t1b: "ضمان كامل المدة", t1s: "للاشتراكات + تعويض للباقات المحددة",
+        t2b: "تحويل بنكي (RIB)", t2s: "بلا بطاقة دولية ولا تعقيد",
+        t3b: "تسليم سريع", t3s: "مباشرة بعد تأكيد وصل الدفع",
+        t4b: "دعم واتساب مباشر", t4s: "متابعة يومية مع الكليان",
+        secTitle: "العروض المتوفرة", secDesc: "استعمل الفلاتر باش تلقى خدمات السوشيال ميديا أو الاشتراكات بسرعة.",
+        fAll: "الكل", fSocial: "السوشيال ميديا", fStream: "نتفليكس وشاهد", fApps: "تطبيقات واشتراكات",
+        howTitle: "كيفاش كيدوز الطلب؟", howDesc: "3 خطوات بسيطة وسريعة.",
+        s1b: "اختار الخدمة والباقة", s1s: "سوشيال ميديا (رابط الحساب) أو اشتراك (إيميل/واتساب التسليم).",
+        s2b: "دير التحويل البنكي", s2s: "كيطلع ليك رقم الطلب والـ RIB الخاص بالمتجر.",
+        s3b: "صيفط الوصل وتوصل", s3s: "صيفط صورة التحويل فالواتساب وكيبدأ التفعيل فوراً.",
+        orderNow: "اطلب الآن",
+        mTitle: "إتمام الطلب", mService: "الخدمة / المنصة", mPkg: "الباقة المختارة",
+        mPayer: "الاسم في التحويل البنكي (اختياري)", mPayerPh: "الاسم الكامل",
+        mTotal: "المجموع المستحق:", mSubmit: "إنشاء الطلب وإظهار RIB",
+        mDone: "✓ تم تسجيل الطلب — أرسل التحويل البنكي", mOrderNo: "رقم الطلب:", mOffer: "العرض:", mAmount: "المبلغ:",
+        mWaBtn: "إرسال إثبات الدفع عبر الواتساب",
+        footerTxt: "DigitalStore © 2026 — خدمات السوشيال ميديا تتطلب أن يكون الحساب Public قبل إرسال الطلب.",
+        waMsg: (o) => `سلام، صيفطت التحويل البنكي للطلب ${o.id}\nالخدمة: ${o.service} (${o.pkgLabel})\nالثمن: ${o.price} DH\nالمعلومات/الرابط: ${o.link}`
+      },
+      es: {
+        dir: "ltr",
+        navServices: "Servicios", navHow: "Cómo funciona", navSupport: "Soporte",
+        heroPill: "🔥 Lo más vendido • Redes sociales y suscripciones",
+        heroTitle1: "Todos los servicios de", heroTitle2: "Redes Sociales y Suscripciones", heroTitle3: "en una sola tienda",
+        heroDesc: "Instagram, TikTok, Facebook, YouTube, además de Netflix, Shahid VIP, Spotify y Canva Pro. Pago por transferencia bancaria (RIB) con confirmación rápida por WhatsApp.",
+        heroBtn1: "Ver ofertas", heroBtn2: "Pedir suscripción",
+        t1b: "Garantía completa", t1s: "En suscripciones y paquetes indicados",
+        t2b: "Transferencia (RIB)", t2s: "Sin tarjeta internacional",
+        t3b: "Entrega rápida", t3s: "Justo tras confirmar el comprobante",
+        t4b: "Soporte WhatsApp", t4s: "Atención directa todos los días",
+        secTitle: "Ofertas disponibles", secDesc: "Usa los filtros para encontrar servicios o suscripciones rápido.",
+        fAll: "Todos", fSocial: "Redes sociales", fStream: "Netflix y Shahid", fApps: "Apps y suscripciones",
+        howTitle: "¿Cómo hacer un pedido?", howDesc: "3 pasos simples y rápidos.",
+        s1b: "Elige el servicio", s1s: "Redes sociales (enlace) o suscripción (email/WhatsApp).",
+        s2b: "Haz la transferencia", s2s: "Recibe el número de pedido y nuestro RIB.",
+        s3b: "Envía el comprobante", s3s: "Mándalo por WhatsApp y activamos al instante.",
+        orderNow: "Pedir ahora",
+        mTitle: "Finalizar pedido", mService: "Servicio / Plataforma", mPkg: "Paquete elegido",
+        mPayer: "Nombre en la transferencia (opcional)", mPayerPh: "Nombre completo",
+        mTotal: "Total a pagar:", mSubmit: "Crear pedido y ver RIB",
+        mDone: "✓ Pedido creado — envía la transferencia", mOrderNo: "Pedido:", mOffer: "Oferta:", mAmount: "Importe:",
+        mWaBtn: "Enviar comprobante por WhatsApp",
+        footerTxt: "DigitalStore © 2026 — Los servicios de redes sociales requieren que la cuenta sea pública.",
+        waMsg: (o) => `Hola, he enviado la transferencia para el pedido ${o.id}\nServicio: ${o.service} (${o.pkgLabel})\nTotal: ${o.price} DH\nDatos/Enlace: ${o.link}`
+      },
+      en: {
+        dir: "ltr",
+        navServices: "Services", navHow: "How it works", navSupport: "Support",
+        heroPill: "🔥 Most Popular • Social Media & Subscriptions",
+        heroTitle1: "All", heroTitle2: "Social Media & Digital Subscriptions", heroTitle3: "in one store",
+        heroDesc: "Instagram, TikTok, Facebook, YouTube, plus Netflix, Shahid VIP, Spotify, and Canva Pro. Pay easily via bank transfer (RIB) with fast WhatsApp confirmation.",
+        heroBtn1: "Browse offers", heroBtn2: "Order subscription",
+        t1b: "Full-term warranty", t1s: "On subscriptions & refill-eligible packs",
+        t2b: "Bank transfer (RIB)", t2s: "No international card required",
+        t3b: "Fast delivery", t3s: "Right after payment proof is confirmed",
+        t4b: "Direct WhatsApp", t4s: "Daily customer support",
+        secTitle: "Available Offers", secDesc: "Use filters to quickly find social services or subscriptions.",
+        fAll: "All", fSocial: "Social Media", fStream: "Netflix & Shahid", fApps: "Apps & Subscriptions",
+        howTitle: "How does it work?", howDesc: "3 quick and simple steps.",
+        s1b: "Pick a package", s1s: "Social media (profile/post link) or subscription (email/WhatsApp).",
+        s2b: "Send bank transfer", s2s: "Get your order ID and our RIB instantly.",
+        s3b: "Send proof & start", s3s: "Share the receipt on WhatsApp for fast activation.",
+        orderNow: "Order now",
+        mTitle: "Complete order", mService: "Service / Platform", mPkg: "Selected package",
+        mPayer: "Sender name on transfer (optional)", mPayerPh: "Full name",
+        mTotal: "Total due:", mSubmit: "Create order & show RIB",
+        mDone: "✓ Order created — send bank transfer", mOrderNo: "Order ID:", mOffer: "Offer:", mAmount: "Amount:",
+        mWaBtn: "Send payment proof on WhatsApp",
+        footerTxt: "DigitalStore © 2026 — Social media services require the account to be Public before ordering.",
+        waMsg: (o) => `Hello, I sent the bank transfer for order ${o.id}\nService: ${o.service} (${o.pkgLabel})\nTotal: ${o.price} DH\nInfo/Link: ${o.link}`
+      }
+    };
+
+    const SERVICES = [
+      {
+        id: "ig_followers", category: "social", platform: "Instagram", bannerClass: "banner-ig",
+        title: { ar: "خدمات إنستغرام", es: "Servicios de Instagram", en: "Instagram Services" },
+        badge: { ar: "الأكثر طلباً", es: "Más popular", en: "Most Popular" },
+        desc: { ar: "متابعين، لايكات، ومشاهدات Reels لتعزيز حضور حسابك.", es: "Seguidores, likes y vistas Reels para hacer crecer tu cuenta.", en: "Followers, likes, and Reels views to boost your presence." },
+        note: { ar: "بلا كلمة سر • الحساب خاصو يكون Public", es: "Sin contraseña • Cuenta pública", en: "No password • Account must be Public" },
+        linkLabel: { ar: "رابط حساب أو منشور إنستغرام", es: "Enlace de cuenta o publicación de Instagram", en: "Instagram profile or post link" },
+        placeholder: "https://instagram.com/username",
+        packages: [
+          { qty: 500, price: 45, label: { ar: "500 متابع إنستغرام", es: "500 seguidores Instagram", en: "500 Instagram Followers" } },
+          { qty: 1000, price: 80, label: { ar: "1,000 متابع إنستغرام", es: "1,000 seguidores Instagram", en: "1,000 Instagram Followers" } },
+          { qty: 1000, price: 45, label: { ar: "1,000 لايك إنستغرام", es: "1,000 likes Instagram", en: "1,000 Instagram Likes" } },
+          { qty: 5000, price: 50, label: { ar: "5,000 مشاهدة Reels", es: "5,000 vistas Reels", en: "5,000 Reels Views" } }
+        ]
+      },
+      {
+        id: "tiktok", category: "social", platform: "TikTok", bannerClass: "banner-tiktok",
+        title: { ar: "خدمات تيك توك", es: "Servicios de TikTok", en: "TikTok Services" },
+        badge: { ar: "ترند", es: "Tendencia", en: "Trending" },
+        desc: { ar: "متابعين ومشاهدات ولايكات لرفع التفاعل على فيديوهات تيك توك.", es: "Seguidores, vistas y likes para impulsar tus videos de TikTok.", en: "Followers, views, and likes to grow your TikTok videos." },
+        note: { ar: "مناسب للبث المباشر (فتح اللايف 1000 متابع)", es: "Ideal para activar LIVE (1,000 seguidores)", en: "Great for unlocking LIVE (1,000 followers)" },
+        linkLabel: { ar: "رابط حساب أو فيديو تيك توك", es: "Enlace de cuenta o video TikTok", en: "TikTok profile or video link" },
+        placeholder: "https://www.tiktok.com/@username",
+        packages: [
+          { qty: 1000, price: 75, label: { ar: "1,000 متابع تيك توك", es: "1,000 seguidores TikTok", en: "1,000 TikTok Followers" } },
+          { qty: 5000, price: 25, label: { ar: "5,000 مشاهدة تيك توك", es: "5,000 vistas TikTok", en: "5,000 TikTok Views" } },
+          { qty: 10000, price: 45, label: { ar: "10,000 مشاهدة تيك توك", es: "10,000 vistas TikTok", en: "10,000 TikTok Views" } },
+          { qty: 1000, price: 35, label: { ar: "1,000 لايك تيك توك", es: "1,000 likes TikTok", en: "1,000 TikTok Likes" } }
+        ]
+      },
+      {
+        id: "facebook", category: "social", platform: "Facebook", bannerClass: "banner-fb",
+        title: { ar: "خدمات فيسبوك", es: "Servicios de Facebook", en: "Facebook Services" },
+        badge: { ar: "صفحات ومبيعات", es: "Páginas", en: "Pages" },
+        desc: { ar: "متابعين صفحات فيسبوك ولايكات لزيادة مصداقية المتجر أو الصفحة.", es: "Seguidores y likes para aumentar la confianza de tu página.", en: "Page followers and likes to build trust for your brand." },
+        note: { ar: "ضمان ثبات • يقبل الصفحات العمومية", es: "Alta estabilidad • Solo páginas públicas", en: "Stable delivery • Public pages only" },
+        linkLabel: { ar: "رابط صفحة أو منشور فيسبوك", es: "Enlace de página o publicación Facebook", en: "Facebook page or post link" },
+        placeholder: "https://facebook.com/yourpage",
+        packages: [
+          { qty: 500, price: 40, label: { ar: "500 متابع صفحة", es: "500 seguidores página", en: "500 Page Followers" } },
+          { qty: 1000, price: 70, label: { ar: "1,000 متابع صفحة", es: "1,000 seguidores página", en: "1,000 Page Followers" } },
+          { qty: 2500, price: 160, label: { ar: "2,500 متابع صفحة", es: "2,500 seguidores página", en: "2,500 Page Followers" } }
+        ]
+      },
+      {
+        id: "youtube", category: "social", platform: "YouTube", bannerClass: "banner-yt",
+        title: { ar: "خدمات يوتيوب", es: "Servicios de YouTube", en: "YouTube Services" },
+        badge: { ar: "نمو القناة", es: "Crecimiento", en: "Growth" },
+        desc: { ar: "مشاهدات ومشتركين ولايكات لدعم نمو قنوات يوتيوب.", es: "Vistas y suscriptores para apoyar el crecimiento de tu canal.", en: "Views and subscribers to support your YouTube channel." },
+        note: { ar: "تنفيذ تدريجي • بدون كلمة سر", es: "Entrega gradual • Sin contraseña", en: "Gradual delivery • No password" },
+        linkLabel: { ar: "رابط قناة أو فيديو يوتيوب", es: "Enlace de canal o video YouTube", en: "YouTube channel or video link" },
+        placeholder: "https://youtube.com/...",
+        packages: [
+          { qty: 500, price: 90, label: { ar: "500 مشترك يوتيوب", es: "500 suscriptores YouTube", en: "500 YouTube Subscribers" } },
+          { qty: 1000, price: 35, label: { ar: "1,000 مشاهدة يوتيوب", es: "1,000 vistas YouTube", en: "1,000 YouTube Views" } },
+          { qty: 5000, price: 140, label: { ar: "5,000 مشاهدة يوتيوب", es: "5,000 vistas YouTube", en: "5,000 YouTube Views" } }
+        ]
+      },
+      {
+        id: "netflix", category: "streaming", platform: "Netflix", bannerClass: "banner-netflix",
+        title: { ar: "اشتراك نتفليكس (Netflix)", es: "Suscripción Netflix 4K", en: "Netflix 4K Subscription" },
+        badge: { ar: "الأكثر مبيعاً", es: "Más vendido", en: "Best Seller" },
+        desc: { ar: "ملف خاص 4K UHD بضمان كامل المدة، يشتغل على التلفاز والهاتف.", es: "Perfil privado 4K UHD con garantía total para TV y móvil.", en: "Private 4K UHD profile with full warranty for TV & mobile." },
+        note: { ar: "تسليم سريع عبر الواتساب • بروفايل محمي برقم سري", es: "Entrega por WhatsApp • Perfil con PIN", en: "Fast WhatsApp delivery • PIN-protected profile" },
+        linkLabel: { ar: "رقم الواتساب أو الإيميل للتسليم", es: "WhatsApp o email para entrega", en: "WhatsApp number or email for delivery" },
+        placeholder: "06XXXXXXXX / email@gmail.com",
+        packages: [
+          { qty: 1, price: 35, label: { ar: "شهر واحد — بروفايل خاص 4K", es: "1 mes — Perfil privado 4K", en: "1 Month — Private 4K Profile" } },
+          { qty: 3, price: 95, label: { ar: "3 أشهر — بروفايل خاص 4K", es: "3 meses — Perfil privado 4K", en: "3 Months — Private 4K Profile" } },
+          { qty: 12, price: 290, label: { ar: "سنة كاملة — بروفايل خاص 4K", es: "1 año — Perfil privado 4K", en: "1 Year — Private 4K Profile" } }
+        ]
+      },
+      {
+        id: "shahid", category: "streaming", platform: "Shahid VIP", bannerClass: "banner-shahid",
+        title: { ar: "اشتراك شاهد VIP", es: "Suscripción Shahid VIP", en: "Shahid VIP Subscription" },
+        badge: { ar: "عربي والرياضة", es: "Series y Deporte", en: "Shows & Sports" },
+        desc: { ar: "مسلسلات وأفلام عربية حصرية بدون إعلانات وبجودة عالية.", es: "Series y películas exclusivas sin anuncios en alta calidad.", en: "Exclusive Arabic series & movies ad-free in HD." },
+        note: { ar: "ضمان طوال مدة الاشتراك • متوفر باقة الرياضة", es: "Garantía total • Opción con deporte", en: "Full-term warranty • Sports option available" },
+        linkLabel: { ar: "رقم الواتساب أو الإيميل للتسليم", es: "WhatsApp o email para entrega", en: "WhatsApp number or email for delivery" },
+        placeholder: "06XXXXXXXX / email@gmail.com",
+        packages: [
+          { qty: 1, price: 30, label: { ar: "شهر واحد — Shahid VIP", es: "1 mes — Shahid VIP", en: "1 Month — Shahid VIP" } },
+          { qty: 3, price: 80, label: { ar: "3 أشهر — Shahid VIP", es: "3 meses — Shahid VIP", en: "3 Months — Shahid VIP" } },
+          { qty: 1, price: 55, label: { ar: "شهر واحد — VIP + الرياضة", es: "1 mes — VIP + Deporte", en: "1 Month — VIP + Sports" } }
+        ]
+      },
+      {
+        id: "spotify", category: "apps", platform: "Spotify", bannerClass: "banner-spotify",
+        title: { ar: "اشتراك سبوتيفاي Premium", es: "Spotify Premium", en: "Spotify Premium" },
+        badge: { ar: "موسيقى", es: "Música", en: "Music" },
+        desc: { ar: "موسيقى وبودكاست بدون إعلانات مع إمكانية التحميل أوفلاين.", es: "Música y podcasts sin anuncios con descarga offline.", en: "Ad-free music & podcasts with offline downloads." },
+        note: { ar: "تفعيل على حسابك الشخصي أو حساب جديد", es: "Activación en tu cuenta o cuenta nueva", en: "Activate on your account or a new one" },
+        linkLabel: { ar: "الإيميل أو رقم الواتساب", es: "Email o número de WhatsApp", en: "Email or WhatsApp number" },
+        placeholder: "email@gmail.com",
+        packages: [
+          { qty: 1, price: 25, label: { ar: "شهر واحد — Premium", es: "1 mes — Premium", en: "1 Month — Premium" } },
+          { qty: 3, price: 65, label: { ar: "3 أشهر — Premium", es: "3 meses — Premium", en: "3 Months — Premium" } },
+          { qty: 12, price: 190, label: { ar: "سنة كاملة — Premium", es: "1 año — Premium", en: "1 Year — Premium" } }
+        ]
+      },
+      {
+        id: "canva", category: "apps", platform: "Canva Pro", bannerClass: "banner-canva",
+        title: { ar: "اشتراك كانفا برو (Canva Pro)", es: "Canva Pro", en: "Canva Pro" },
+        badge: { ar: "للمصممين", es: "Diseño", en: "Designers" },
+        desc: { ar: "فتح جميع القوالب، إزالة الخلفية، والخطوط الاحترافية على إيميلك.", es: "Todas las plantillas, quitar fondo y fuentes Pro en tu email.", en: "All templates, background remover & Pro fonts on your email." },
+        note: { ar: "تفعيل رسمي عبر دعوة لإيميلك الخاص", es: "Invitación oficial a tu correo", en: "Official invite sent to your email" },
+        linkLabel: { ar: "إيميل حساب Canva الخاص بك", es: "Tu correo de Canva", en: "Your Canva email address" },
+        placeholder: "yourname@gmail.com",
+        packages: [
+          { qty: 1, price: 20, label: { ar: "شهر واحد — Canva Pro", es: "1 mes — Canva Pro", en: "1 Month — Canva Pro" } },
+          { qty: 12, price: 70, label: { ar: "سنة كاملة — Canva Pro", es: "1 año — Canva Pro", en: "1 Year — Canva Pro" } }
+        ]
+      }
+    ];
+
+    document.getElementById("navWa").href = `https://wa.me/${WHATSAPP}`;
+    document.getElementById("ribDisplay").textContent = RIB;
+
+    let currentLang = localStorage.getItem("ds_lang") || "ar";
+    let activeFilter = "all";
+    const selectedPkgIndex = {};
+    SERVICES.forEach(s => selectedPkgIndex[s.id] = 0);
+
+    function setLang(lang) {
+      currentLang = lang;
+      localStorage.setItem("ds_lang", lang);
+      const t = UI[lang];
+      document.documentElement.lang = lang;
+      document.documentElement.dir = t.dir;
+
+      document.querySelectorAll(".lang-btn").forEach(b => b.classList.toggle("active", b.dataset.lang === lang));
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const key = el.dataset.i18n;
+        if (t[key]) el.textContent = t[key];
+      });
+      document.querySelectorAll("[data-i18n-ph]").forEach(el => {
+        const key = el.dataset.i18nPh;
+        if (t[key]) el.placeholder = t[key];
+      });
+
+      renderServices();
+      if (document.getElementById("checkoutModal").classList.contains("open")) {
+        const sId = document.getElementById("serviceSelect").value;
+        const pIdx = Number(document.getElementById("pkgSelect").value) || 0;
+        openCheckout(sId, pIdx);
+      }
+    }
+
+    function renderServices() {
+      const grid = document.getElementById("servicesGrid");
+      const list = activeFilter === "all" ? SERVICES : SERVICES.filter(s => s.category === activeFilter);
+      const t = UI[currentLang];
+
+      grid.innerHTML = list.map(s => `
+        <article class="card">
+          <div class="card-banner ${s.bannerClass}">
+            <div class="card-banner-bg">${ICONS[s.id]}</div>
+            <div class="banner-content">
+              <div style="display:flex;align-items:center;gap:10px;">
+                <span class="brand-icon-wrap">${ICONS[s.id]}</span>
+                <span class="tag">${s.badge[currentLang]}</span>
+              </div>
+              <span class="tag">${s.platform}</span>
+            </div>
+          </div>
+          <div class="card-body">
+            <h3 class="card-title">${s.title[currentLang]}</h3>
+            <p class="card-desc">${s.desc[currentLang]}</p>
+            <div class="pkg-list">
+              ${s.packages.map((p, idx) => `
+                <div class="pkg-row ${selectedPkgIndex[s.id] === idx ? "selected" : ""}" onclick="pickPkg('${s.id}', ${idx})">
+                  <span>${p.label[currentLang]}</span>
+                  <strong>${p.price} DH</strong>
+                </div>
+              `).join("")}
+            </div>
+            <div class="meta-note">${s.note[currentLang]}</div>
+            <button class="btn btn-primary" style="width:100%;margin-top:auto;" onclick="openCheckout('${s.id}', selectedPkgIndex['${s.id}'])">
+              ${t.orderNow}
+            </button>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function pickPkg(serviceId, idx) {
+      selectedPkgIndex[serviceId] = idx;
+      renderServices();
+    }
+
+    document.querySelectorAll(".chip").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".chip").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeFilter = btn.dataset.filter;
+        renderServices();
+      });
+    });
+
+    function openCheckout(serviceId, pkgIdx) {
+      const sel = document.getElementById("serviceSelect");
+      sel.innerHTML = SERVICES.map(s => `<option value="${s.id}">${s.title[currentLang]}</option>`).join("");
+      sel.value = serviceId;
+      syncPackages(pkgIdx);
+      document.getElementById("paymentResult").style.display = "none";
+      document.getElementById("checkoutModal").classList.add("open");
+    }
+
+    function closeCheckout() {
+      document.getElementById("checkoutModal").classList.remove("open");
+    }
+
+    function syncPackages(forceIdx = null) {
+      const sId = document.getElementById("serviceSelect").value;
+      const service = SERVICES.find(s => s.id === sId);
+      const pkgSel = document.getElementById("pkgSelect");
+      pkgSel.innerHTML = service.packages
+        .map((p, i) => `<option value="${i}">${p.label[currentLang]} — ${p.price} DH</option>`)
+        .join("");
+      const idx = forceIdx !== null ? forceIdx : (selectedPkgIndex[sId] || 0);
+      pkgSel.value = String(idx);
+      document.getElementById("linkLabel").textContent = service.linkLabel[currentLang];
+      document.getElementById("linkInput").placeholder = service.placeholder;
+      updateSummary();
+    }
+
+    function updateSummary() {
+      const sId = document.getElementById("serviceSelect").value;
+      const service = SERVICES.find(s => s.id === sId);
+      const pkg = service.packages[Number(document.getElementById("pkgSelect").value) || 0];
+      document.getElementById("totalPrice").textContent = `${pkg.price} DH`;
+    }
+
+    document.getElementById("orderForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const sId = document.getElementById("serviceSelect").value;
+      const service = SERVICES.find(s => s.id === sId);
+      const pkg = service.packages[Number(document.getElementById("pkgSelect").value) || 0];
+      const link = document.getElementById("linkInput").value.trim();
+      const payer = document.getElementById("payerInput").value.trim();
+
+      const order = {
+        id: "ORD-" + Math.random().toString(36).slice(2, 7).toUpperCase(),
+        service: service.title[currentLang],
+        pkgLabel: pkg.label[currentLang],
+        qty: pkg.qty,
+        price: pkg.price,
+        link,
+        payer,
+        status: "pending_payment",
+        date: new Date().toLocaleString("ar-MA")
+      };
+
+      const orders = JSON.parse(localStorage.getItem("ig_store_orders") || "[]");
+      orders.unshift(order);
+      localStorage.setItem("ig_store_orders", JSON.stringify(orders));
+      fetch("/api/order", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(order)
+      }).catch(() => {});
+
+      document.getElementById("resId").textContent = order.id;
+      document.getElementById("resPkg").textContent = `${order.service} — ${order.pkgLabel}`;
+      document.getElementById("resPrice").textContent = order.price;
+      document.getElementById("paymentResult").style.display = "block";
+
+      const msg = encodeURIComponent(UI[currentLang].waMsg(order));
+      document.getElementById("waConfirmBtn").href = `https://wa.me/${WHATSAPP}?text=${msg}`;
+    });
+
+    setLang(currentLang);
+  </script>
+</body>
+</html>

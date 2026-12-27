@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>404 Not Found</title>
+  <style>
+    body { margin: 0; font-family: system-ui, sans-serif; background: #0b1020; color: #f8fafc; padding: 28px 16px; }
+    .hidden { display: none; }
+    .fake404 { max-width: 680px; margin: 60px auto; background: #fff; color: #111; padding: 32px; border-radius: 10px; direction: ltr; text-align: left; }
+    .wrap { max-width: 1050px; margin: 0 auto; }
+    .card { background: #121a33; border: 1px solid rgba(148,163,184,.2); border-radius: 16px; padding: 20px; }
+    .login { max-width: 380px; margin: 70px auto; text-align: center; }
+    input, button { padding: 10px 14px; border-radius: 10px; border: 1px solid rgba(148,163,184,.25); font-size: 14px; }
+    input { width: 100%; background: #0b1020; color: #fff; margin-top: 10px; box-sizing: border-box; }
+    button { background: #e1306c; color: #fff; border: none; font-weight: 700; cursor: pointer; }
+    .btn-ok { background: #16a34a; padding: 6px 12px; font-size: 13px; }
+    .btn-ok:disabled { background: #64748b; cursor: not-allowed; }
+    table { width: 100%; border-collapse: collapse; margin-top: 14px; font-size: 13.5px; }
+    th, td { border: 1px solid rgba(148,163,184,.18); padding: 10px; text-align: right; }
+    .top { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+  </style>
+</head>
+<body>
+  <div id="fake404" class="fake404">
+    <h1>404 Not Found</h1>
+    <p>The requested URL was not found on this server.</p>
+  </div>
+
+  <div id="realWrap" class="hidden">
+    <div id="loginBox" class="card login">
+      <h2 style="margin:0 0 6px;">لوحة الأدمن (خاصة)</h2>
+      <p style="margin:0;color:#94a3b8;font-size:13px;">غير ظاهرة في واجهة المتجر العمومية</p>
+      <input id="pass" type="password" placeholder="كلمة السر" />
+      <button style="width:100%;margin-top:12px;" onclick="login()">دخول</button>
+      <div id="err" style="color:#fb7185;margin-top:8px;font-size:13px;"></div>
+    </div>
+
+    <div id="panel" class="wrap" style="display:none;">
+      <div class="card">
+        <div class="top">
+          <h2 style="margin:0;">إدارة طلبات DigitalStore</h2>
+          <button onclick="render()">تحديث</button>
+        </div>
+        <table>
+          <thead>
+            <tr><th>رقم الطلب</th><th>الخدمة</th><th>الباقة</th><th>الثمن</th><th>الرابط / الإيميل</th><th>الاسم</th><th>الحالة</th><th>إجراء</th></tr>
+          </thead>
+          <tbody id="tbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const SECRET_KEY = "m9z4q8w2";
+    const params = new URLSearchParams(window.location.search);
+    const providedKey = params.get("k") || "";
+
+    if (providedKey === SECRET_KEY) {
+      document.getElementById("fake404").classList.add("hidden");
+      document.getElementById("realWrap").classList.remove("hidden");
+      document.title = "DigitalStore Admin — إدارة الطلبات";
+    }
+
+    const PASS = "Souhaila123@@";
+    function login() {
+      if (document.getElementById("pass").value === PASS) {
+        document.getElementById("loginBox").style.display = "none";
+        document.getElementById("panel").style.display = "block";
+        render();
+      } else {
+        document.getElementById("err").textContent = "كلمة السر غير صحيحة";
+      }
+    }
+    function render() {
+      const orders = JSON.parse(localStorage.getItem("ig_store_orders") || "[]");
+      document.getElementById("tbody").innerHTML = orders.map(o => `
+        <tr>
+          <td>${o.id}</td>
+          <td>${o.service || "-"}</td>
+          <td>${o.pkgLabel || o.qty}</td>
+          <td>${o.price} DH</td>
+          <td>${o.link}</td>
+          <td>${o.payer || "-"}</td>
+          <td id="st-${o.id}">${o.status === "sent" ? "تم الإرسال" : "بانتظار الدفع"}</td>
+          <td>${o.status === "sent"
+            ? "✓"
+            : `<button class="btn-ok" id="btn-${o.id}" onclick="approve(this, '${o.id}')">Approve it</button>`}</td>
+        </tr>
+      `).join("") || `<tr><td colspan="8" style="text-align:center;">لا توجد طلبات بعد.</td></tr>`;
+    }
+    async function approve(btn, id) {
+      if (btn.dataset.locked === "1") return;
+      btn.dataset.locked = "1";
+      btn.disabled = true;
+      btn.textContent = "Approving...";
+
+      const orders = JSON.parse(localStorage.getItem("ig_store_orders") || "[]");
+      const target = orders.find(o => o.id === id) || {};
+
+      try {
+        await fetch("/api/approve", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ action: "approve", key: providedKey, order: target })
+        });
+      } catch (_) {}
+
+      const updated = orders.map(o => o.id === id ? { ...o, status: "sent" } : o);
+      localStorage.setItem("ig_store_orders", JSON.stringify(updated));
+      const st = document.getElementById("st-" + id);
+      if (st) st.textContent = "تم الإرسال";
+      btn.textContent = "Approved";
+    }
+  </script>
+</body>
+</html>
